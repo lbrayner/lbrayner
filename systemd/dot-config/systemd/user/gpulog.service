@@ -1,0 +1,14 @@
+[Unit]
+Description=Log NVIDIA GPU link, temperature, power and VRAM
+
+[Service]
+ExecStart=/usr/bin/stdbuf -oL /usr/bin/nvidia-smi \
+  --query-gpu=timestamp,pcie.link.gen.current,pcie.link.width.current,temperature.gpu,power.draw,power.limit,clocks.sm,fan.speed,utilization.gpu,memory.used \
+  --format=csv,noheader \
+  -l 5
+StandardOutput=append:%h/.local/state/gpu.log
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target
