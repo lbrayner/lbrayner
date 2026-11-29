@@ -1,6 +1,5 @@
-# mkdir -p ~/.config/systemd/user
-# ln -s ~/git/lbrayner/systemd/dot-config/systemd/user/wezterm-mux.service ~/.config/systemd/user
-# systemctl --user enable wezterm-mux.service
+# systemctl --user link ~/git/lbrayner/systemd/dot-config/systemd/user/wezterm-mux.service
+# systemctl --user enable --now wezterm-mux.service
 
 [Unit]
 Description=WezTerm multiplexer server
