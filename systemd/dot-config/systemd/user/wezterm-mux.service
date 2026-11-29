@@ -4,6 +4,7 @@
 
 [Unit]
 Description=WezTerm multiplexer server
+After=graphical-session.target
 
 [Service]
 Type=simple
@@ -11,4 +12,4 @@ ExecStart=/usr/bin/wezterm-mux-server
 Restart=no
 
 [Install]
-WantedBy=default.target
+WantedBy=xdg-desktop-autostart.target
