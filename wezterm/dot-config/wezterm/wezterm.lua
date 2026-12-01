@@ -58,7 +58,7 @@ config.font_rules = {
 config.leader = {
   key = "q",
   mods = "CTRL",
-  timeout_milliseconds = 1000,
+  timeout_milliseconds = 5000,
 }
 
 config.keys = {
